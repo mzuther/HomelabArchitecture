@@ -1,4 +1,31 @@
 # ZFS pool layout
+## Design decisions
+- **ZFS file system**
+    - Professional features
+    - Easy to set up and maintain (e.g. swapping a broken drive)
+    - Self-healing (mirroring & internal checksums)
+    - Encryption at rest
+- **One ZFS volume per "data set"**
+    - Collect related data in one place
+    - Simplify implementation of mirroring
+    - Ease of restructuring directory layout
+        - For example, add ZFS encryption by simply moving volume to another location
+- **Mirror to second ZFS pool**
+    - Additional disaster recovery
+    - Leave original data where it belongs
+        - Network traffic only during synchronization
+- **Encrypt data at rest (on ZFS volume level)**
+    - Improve data security
+    - Remove separate encryption layer (eCryptfs) to improve performance
+    - Do not encrypt cached & already encrypted data to improve performance
+- **Store ZFS volumes in clear directory structure**
+    - Recognize "metadata" easily by looking at parent folder names
+    - **States:**
+        - `encrypt`, `plain`
+        - `primary`, `mirror`, `cache`
+    - **Collection:**
+        - Separate ZFS volumes belonging (and handled) together
+
 ## Host `file_server`
 - 🖴 **file_server** *→ mount point: `/file_server`*
     - 🖴 **encrypt** *→ encryption at rest*
