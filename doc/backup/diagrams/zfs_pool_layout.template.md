@@ -32,6 +32,7 @@
         - 🖴 **home** *→ mount point: `/home`*
             - 🖴 [REDACTED]
             - 🖴 [REDACTED]
+            - 🖴 [REDACTED]
         - 🖴 **mirror**
             - 🖴 collection_sync
                 - 🖴 [REDACTED]
